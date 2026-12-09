@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melt &amp; Magic | Chocolate Menu</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- HEADER (User-only controls — zero Admin button) -->
+    <header class="fixed top-0 left-0 w-full z-40 lux-glass border-b border-[#D4AF37]/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="menu.html" class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full border border-[#D4AF37]/60 flex items-center justify-center bg-[#1A0C04]">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-[#D4AF37]"></i>
+                </div>
+                <div>
+                    <span class="font-heading text-lg sm:text-xl font-bold tracking-[0.25em] gold-shimmer-text block leading-none">MELT &amp; MAGIC</span>
+                    <span class="text-[9px] tracking-[0.3em] uppercase text-[#D4AF37]/80 font-semibold mt-1 block">Haute Chocolatier</span>
+                </div>
+            </a>
+
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <span id="userPhoneDisplay" class="hidden sm:inline-block text-xs font-mono text-[#F3E5AB] bg-[#1D0F06] px-4 py-2 rounded-full border border-[#D4AF37]/30"></span>
+
+                <a href="checkout.html" class="relative p-3 bg-[#1D0F06] hover:bg-[#2A1508] rounded-full text-[#F3E5AB] border border-[#D4AF37]/40 transition" title="Go to Checkout">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-[#D4AF37]"></i>
+                    <span id="cartCountBadge" class="absolute -top-1 -right-1 bg-amber-500 text-black text-[10px] font-extrabold rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#0A0502]">0</span>
+                </a>
+
+                <button type="button" onclick="logoutUser()" class="text-xs text-stone-400 hover:text-red-400 transition uppercase tracking-widest font-semibold px-2">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN MENU CONTENT -->
+    <main class="relative z-10 pt-20 pb-28">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-20">
+            <div class="text-center space-y-3 max-w-2xl mx-auto">
+                <span class="text-xs font-extrabold tracking-[0.4em] text-[#D4AF37] uppercase">The Artisanal Gallery</span>
+                <h1 class="font-heading text-4xl sm:text-6xl font-black text-[#FAF6F0] tracking-wide">HANDCRAFTED DELICACIES</h1>
+                <div class="w-36 h-0.5 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto my-4"></div>
+                <p class="font-script text-3xl text-[#F3E5AB]">Made with passion, crafted for luxury.</p>
+            </div>
+
+            <!-- 1. CLASSIC BITES -->
+            <div class="space-y-8">
+                <div class="flex items-center gap-4 border-b border-[#D4AF37]/30 pb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-[#1D0F06] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-heading font-extrabold text-xl">01</div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-wider">CLASSIC BITES</h2>
+                        <p class="text-xs text-stone-400">Smooth melt-in-mouth classics • <span class="text-[#D4AF37]">6 Pcs Box</span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Dark Chocolate" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Dark Chocolate</h3>
+                                <p class="text-xs text-stone-400 mt-1">70% rich cocoa bite crafted for deep cocoa lovers.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹79</span>
+                                <button type="button" onclick="addToCart('Dark Chocolate (6 Pcs)', 79, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add to Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Milk Chocolate" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Milk Chocolate</h3>
+                                <p class="text-xs text-stone-400 mt-1">Silky creamy milk blend with balanced sweetness.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹79</span>
+                                <button type="button" onclick="addToCart('Milk Chocolate (6 Pcs)', 79, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add to Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="White Chocolate" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">White Chocolate</h3>
+                                <p class="text-xs text-stone-400 mt-1">Cocoa butter cream infused with vanilla notes.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹99</span>
+                                <button type="button" onclick="addToCart('White Chocolate (6 Pcs)', 99, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add to Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. EXOTIC BITES -->
+            <div class="space-y-8">
+                <div class="flex items-center gap-4 border-b border-[#D4AF37]/30 pb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-[#1D0F06] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-heading font-extrabold text-xl">02</div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-wider">EXOTIC BITES</h2>
+                        <p class="text-xs text-stone-400">Roasted nuts &amp; dry fruits • <span class="text-[#D4AF37]">6 Pcs Box</span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="lux-card rounded-3xl overflow-hidden">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Roasted Almond" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading text-lg font-bold text-white">Roasted Almond</h3>
+                                <span class="font-mono text-xl font-bold text-[#D4AF37]">₹159</span>
+                            </div>
+                            <p class="text-xs text-stone-400">Roasted crunchy almonds coated in chocolate.</p>
+                            <button type="button" onclick="addToCart('Roasted Almond Chocolate', 159, this)" class="lux-btn-outline w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Roasted Cashew" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading text-lg font-bold text-white">Roasted Cashew</h3>
+                                <span class="font-mono text-xl font-bold text-[#D4AF37]">₹159</span>
+                            </div>
+                            <p class="text-xs text-stone-400">Toasted cashews layered in smooth cocoa.</p>
+                            <button type="button" onclick="addToCart('Roasted Cashew Chocolate', 159, this)" class="lux-btn-outline w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Raisin Chocolate" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading text-lg font-bold text-white">Raisin Chocolate</h3>
+                                <span class="font-mono text-xl font-bold text-[#D4AF37]">₹159</span>
+                            </div>
+                            <p class="text-xs text-stone-400">Sweet raisins paired with rich dark chocolate.</p>
+                            <button type="button" onclick="addToCart('Raisin Chocolate', 159, this)" class="lux-btn-outline w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Walnut Chocolate" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading text-lg font-bold text-white">Walnut Chocolate</h3>
+                                <span class="font-mono text-xl font-bold text-[#D4AF37]">₹189</span>
+                            </div>
+                            <p class="text-xs text-stone-400">Walnuts folded into a smooth chocolate blend.</p>
+                            <button type="button" onclick="addToCart('Walnut Chocolate', 189, this)" class="lux-btn-outline w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Pistachio Chocolate" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading text-lg font-bold text-white">Pistachio Chocolate</h3>
+                                <span class="font-mono text-xl font-bold text-[#D4AF37]">₹189</span>
+                            </div>
+                            <p class="text-xs text-stone-400">Pistachios blended into gourmet milk chocolate.</p>
+                            <button type="button" onclick="addToCart('Pistachio Chocolate', 189, this)" class="lux-btn-outline w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Dryfruit Crunch" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-heading text-lg font-bold text-white">Dryfruit Crunch</h3>
+                                <span class="font-mono text-xl font-bold text-[#D4AF37]">₹199</span>
+                            </div>
+                            <p class="text-xs text-stone-400">Mixed roasted nuts for extra crunch.</p>
+                            <button type="button" onclick="addToCart('Dryfruit Crunch Chocolate', 199, this)" class="lux-btn-outline w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. DATE ALMOND POPS -->
+            <div class="space-y-8">
+                <div class="flex items-center gap-4 border-b border-[#D4AF37]/30 pb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-[#1D0F06] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-heading font-extrabold text-xl">03</div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-wider">DATE ALMOND POPS</h2>
+                        <p class="text-xs text-stone-400">Dates &amp; roasted almonds • <span class="text-[#D4AF37]">Per Piece</span></p>
+                    </div>
+                </div>
+
+                <div class="lux-card rounded-3xl overflow-hidden border-2 border-[#D4AF37]/40">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="relative h-64 md:h-auto overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1582293041079-7814c2f12063?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Date Almond Pop" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-8 flex flex-col justify-between space-y-6">
+                            <div>
+                                <span class="text-[10px] font-extrabold text-[#D4AF37] uppercase tracking-[0.3em] bg-[#D4AF37]/10 px-3 py-1 rounded-full border border-[#D4AF37]/30">Chef's Signature</span>
+                                <h3 class="font-heading text-2xl font-extrabold text-white mt-3">Date Almond Pop</h3>
+                                <p class="text-xs text-stone-300 italic mt-2">Dates filled with roasted almonds and dipped in dark chocolate.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-stone-800">
+                                <div>
+                                    <span class="text-[10px] text-stone-400 block uppercase">Price</span>
+                                    <span class="font-mono text-3xl font-black text-[#D4AF37]">₹60</span><span class="text-xs text-stone-400">/pc</span>
+                                </div>
+                                <button type="button" onclick="addToCart('Chocolate Coated Date Almond Pop', 60, this)" class="lux-btn px-6 py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Pop
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. CHOCOLATE BARS -->
+            <div class="space-y-8">
+                <div class="flex items-center gap-4 border-b border-[#D4AF37]/30 pb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-[#1D0F06] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-heading font-extrabold text-xl">04</div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white tracking-wider">CHOCOLATE BARS</h2>
+                        <p class="text-xs text-stone-400">Hand-poured slabs • <span class="text-[#D4AF37]">Large Slabs</span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Dark Chocolate Bar" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Dark Chocolate Bar</h3>
+                                <p class="text-xs text-stone-400 mt-1">70% dark cocoa slab with subtle coffee notes.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹120</span>
+                                <button type="button" onclick="addToCart('Dark Chocolate Bar', 120, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Bar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Milk Chocolate Bar" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Milk Chocolate Bar</h3>
+                                <p class="text-xs text-stone-400 mt-1">Creamy milk chocolate slab with smooth finish.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹120</span>
+                                <button type="button" onclick="addToCart('Milk Chocolate Bar', 120, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Bar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="White Chocolate Bar" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">White Chocolate Bar</h3>
+                                <p class="text-xs text-stone-400 mt-1">Sweet cocoa butter slab with vanilla flavor.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹150</span>
+                                <button type="button" onclick="addToCart('White Chocolate Bar', 150, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Bar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Oreo Crunch Bar" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Oreo Crunch Bar</h3>
+                                <p class="text-xs text-stone-400 mt-1">Crushed dark cookie bits in smooth milk chocolate.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹200</span>
+                                <button type="button" onclick="addToCart('Oreo Chocolate Bar', 200, this)" class="lux-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Bar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between lg:col-span-2">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Dryfruit Loaded Bar" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-[#0A0502]/90 text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-full border border-[#D4AF37]/40">2-Days Prep Time</span>
+                        </div>
+                        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Dryfruit Loaded Bar</h3>
+                                <p class="text-xs text-stone-400 mt-1">Loaded with almonds, cashews, walnuts, pistachios, and raisins.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-stone-800">
+                                <span class="font-mono text-2xl font-black text-[#D4AF37]">₹250</span>
+                                <button type="button" onclick="addToCart('Dryfruit Crunch Bar', 250, this)" class="lux-btn px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Bar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSPARENT CORNER CART BAR -->
+        <div id="stickyCartBar" class="fixed bottom-6 right-6 cart-corner-bar text-[#F3E5AB] px-5 py-3.5 rounded-2xl flex items-center gap-5 z-40">
+            <div>
+                <p class="text-[10px] text-stone-300 uppercase tracking-widest font-semibold">Selection: <span id="barItemCount" class="font-bold text-white">0</span></p>
+                <p class="text-xs font-extrabold uppercase">Total: <span class="font-mono text-[#D4AF37]">₹<span id="barTotalAmount">0</span></span></p>
+            </div>
+            <a href="checkout.html" class="lux-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
+                <span>Checkout</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0A0502] border-t border-[#D4AF37]/20 py-10 px-6 text-center text-xs">
+        <div class="max-w-7xl mx-auto space-y-3">
+            <p class="font-heading font-extrabold gold-shimmer-text text-base tracking-[0.3em]">MELT &amp; MAGIC</p>
+            <p class="text-stone-400">Order Hotline: +91 8469722477 / 9979468239</p>
+            <p class="text-stone-600 text-[10px] tracking-wider">&copy; 2026 Melt &amp; Magic Artisanal Chocolates. All Rights Reserved.</p>
+            <a href="https://www.instagram.com/melt.and.magic.chocolates?stkn=MTZrNTgzaXR3OWp1Mg==" target="_blank" rel="noopener noreferrer" class="admin-bottom-link inline-block">
+                Instagram: @melt.and.magic.chocolates
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

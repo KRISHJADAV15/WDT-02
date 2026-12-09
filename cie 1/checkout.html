@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melt &amp; Magic | Checkout &amp; Payment</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="selection:bg-[#D4AF37] selection:text-black min-h-screen flex flex-col">
+
+    <!-- HEADER (User-only controls — zero Admin button) -->
+    <header class="w-full z-40 lux-glass border-b border-[#D4AF37]/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="menu.html" class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full border border-[#D4AF37]/60 flex items-center justify-center bg-[#1A0C04]">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-[#D4AF37]"></i>
+                </div>
+                <div>
+                    <span class="font-heading text-lg sm:text-xl font-bold tracking-[0.25em] gold-shimmer-text block leading-none">MELT &amp; MAGIC</span>
+                    <span class="text-[9px] tracking-[0.3em] uppercase text-[#D4AF37]/80 font-semibold mt-1 block">Haute Chocolatier</span>
+                </div>
+            </a>
+
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <span id="userPhoneDisplay" class="hidden sm:inline-block text-xs font-mono text-[#F3E5AB] bg-[#1D0F06] px-4 py-2 rounded-full border border-[#D4AF37]/30"></span>
+                <a href="menu.html" class="lux-btn-outline px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Menu</span>
+                </a>
+                <button type="button" onclick="logoutUser()" class="text-xs text-stone-400 hover:text-red-400 transition uppercase tracking-widest font-semibold px-2">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CHECKOUT FLOW -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-12">
+        <div class="text-center mb-10">
+            <span class="text-xs font-extrabold tracking-[0.35em] text-[#D4AF37] uppercase">Final Step</span>
+            <h1 class="font-heading text-3xl sm:text-4xl font-black text-white mt-2">ORDER &amp; CHECKOUT</h1>
+        </div>
+
+        <div class="lux-card lux-glass rounded-3xl overflow-hidden text-stone-200">
+            <div class="bg-[#1D0F06] p-6 flex justify-between items-center border-b border-[#D4AF37]/30">
+                <h2 class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-[#D4AF37]"></i> Order Summary &amp; Payment
+                </h2>
+                <a href="menu.html" class="text-xs text-[#D4AF37] hover:underline font-semibold">+ Add More Items</a>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <!-- STEP 1: CART & DELIVERY DETAILS -->
+                <div id="cartStep">
+                    <div id="cartItemsContainer" class="space-y-4 mb-8"></div>
+
+                    <div class="border-t border-stone-800/80 pt-6 space-y-4 mb-8">
+                        <h3 class="font-bold text-xs text-[#D4AF37] uppercase tracking-widest">Delivery Address</h3>
+                        <input type="text" id="custName" placeholder="Full Name *" required class="w-full text-xs p-4 bg-[#0A0502] border border-stone-800 rounded-xl focus:border-[#D4AF37] focus:outline-none text-white">
+                        <textarea id="custAddress" placeholder="Full Delivery Address *" rows="3" required class="w-full text-xs p-4 bg-[#0A0502] border border-stone-800 rounded-xl focus:border-[#D4AF37] focus:outline-none text-white"></textarea>
+                    </div>
+
+                    <div class="border-t border-stone-800/80 pt-6 flex justify-between items-center mb-8">
+                        <span class="font-bold text-stone-300 text-sm">Grand Total:</span>
+                        <span class="font-mono text-3xl font-extrabold text-[#D4AF37]">₹<span id="cartGrandTotal">0</span></span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="menu.html" class="w-full sm:w-1/3 py-4 bg-stone-900 hover:bg-stone-800 text-stone-300 rounded-xl text-xs font-bold uppercase tracking-widest transition text-center">Back to Menu</a>
+                        <button type="button" onclick="proceedToPayment()" class="lux-btn w-full sm:w-2/3 py-4 rounded-xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                            <span>Proceed to UPI Payment</span>
+                            <i data-lucide="qr-code" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: UPI QR & UTR VERIFICATION -->
+                <div id="paymentStep" class="hidden text-center space-y-6">
+                    <div class="bg-[#1D0F06] p-4 rounded-2xl text-xs text-[#F3E5AB] border border-[#D4AF37]/30">
+                        Scan the QR code below using GPay, PhonePe, Paytm, or any UPI app to pay the exact order total.
+                    </div>
+
+                    <div class="p-5 bg-white rounded-2xl inline-block border-2 border-[#D4AF37]">
+                        <img id="qrCodeImage" src="" alt="Payment QR Code" class="w-56 h-56 mx-auto rounded">
+                        <p class="text-[11px] text-gray-900 font-bold mt-3 font-mono">UPI ID: <span id="displayUpiId"></span></p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-stone-400 uppercase tracking-widest">Payable Amount</p>
+                        <p class="font-mono text-4xl font-black text-[#D4AF37] mt-1">₹<span id="qrPayAmount">0</span></p>
+                    </div>
+
+                    <div class="border-t border-stone-800/80 pt-6 text-left space-y-3">
+                        <label for="utrInput" class="block text-xs font-bold text-stone-300">Enter 12-Digit Payment UTR / Ref No.: *</label>
+                        <input type="text" id="utrInput" maxlength="12" pattern="[0-9]{12}" placeholder="e.g. 312345678901" required class="w-full p-4 bg-[#0A0502] border border-stone-800 rounded-xl text-xs text-white focus:border-[#D4AF37] focus:outline-none font-mono tracking-widest">
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-3">
+                            <button type="button" onclick="backToCartStep()" class="w-full sm:w-1/3 py-4 bg-stone-900 hover:bg-stone-800 text-stone-300 rounded-xl text-xs font-bold uppercase tracking-widest transition">Back</button>
+                            <button type="button" onclick="confirmOrder()" class="w-full sm:w-2/3 py-4 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl transition text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i> Verify &amp; Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: ORDER CONFIRMED -->
+                <div id="successStep" class="hidden text-center py-8 space-y-6">
+                    <div class="w-20 h-20 bg-emerald-900/40 text-emerald-400 border border-emerald-500/60 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="check" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white">Order Placed Successfully!</h3>
+                    <p class="text-xs text-stone-300 max-w-md mx-auto">Thank you for ordering from Melt &amp; Magic. Your freshly handcrafted chocolates will be prepared within 2 days.</p>
+                    <p class="text-xs font-mono bg-[#0A0502] p-4 rounded-2xl border border-stone-800 text-[#D4AF37] max-w-sm mx-auto">Order ID: <span id="displayOrderId" class="font-bold"></span></p>
+                    <div class="pt-2">
+                        <a href="menu.html" class="lux-btn inline-block px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest">Back to Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0A0502] border-t border-[#D4AF37]/20 py-8 px-6 text-center text-xs">
+        <div class="max-w-7xl mx-auto space-y-2">
+            <p class="font-heading font-extrabold gold-shimmer-text text-sm tracking-[0.3em]">MELT &amp; MAGIC</p>
+            <p class="text-stone-400">Order Hotline: +91 8469722477 / 9979468239</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
