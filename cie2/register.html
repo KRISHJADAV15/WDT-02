@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | TorqueLine 4x4 &amp; Thar Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">TORQUELINE <span>4x4 &amp; THAR STUDIO</span></a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="divisions.html">Thar Editions &amp; 4x4</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="active">Registration</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button type="button" id="searchToggle" class="icon-btn">Search</button>
+                <button type="button" id="darkModeToggle" class="icon-btn">Dark Mode</button>
+            </div>
+        </div>
+
+        <div id="searchBar" class="search-bar-wrap">
+            <div class="container">
+                <form id="siteSearchForm" class="search-box">
+                    <input type="search" id="siteSearchInput" placeholder="Search Thar Roxx, Earth Edition, Gallery, Contact..." aria-label="Search website">
+                    <button type="submit" class="btn">Go</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <div class="single-form-wrapper">
+                <div class="form-card">
+                    <h3>4x4 Club Registration</h3>
+                    <p class="form-note">Register your SUV to join weekend trail drives and get mod quotes.</p>
+
+                    <form action="login.html" method="get">
+                        <div class="form-group">
+                            <label for="regName">Owner Full Name *</label>
+                            <input type="text" id="regName" name="regName" minlength="3" placeholder="e.g. Harshvardhan Jadeja" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmail">Email Address *</label>
+                            <input type="email" id="regEmail" name="regEmail" placeholder="harsh@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPhone">Mobile Number (10 Digits) *</label>
+                            <input type="tel" id="regPhone" name="regPhone" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210" required>
+                            <span class="form-hint">10-digit Indian mobile number starting with 6–9.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regCar">Select Thar Edition / SUV *</label>
+                            <select id="regCar" name="regCar" required>
+                                <option value="">-- Choose Your Edition --</option>
+                                <option value="3door-4x4">Thar 3-Door 4x4</option>
+                                <option value="roxx-5door">Thar Roxx 5-Door</option>
+                                <option value="earth-edition">Thar Earth Edition</option>
+                                <option value="thar-rwd">Thar RWD</option>
+                                <option value="dark-edition">Thar Black / Dark Edition</option>
+                                <option value="other-suv">Jimny / Scorpio-N / Fortuner</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPass">Create Password *</label>
+                            <input type="password" id="regPass" name="regPass" minlength="8" placeholder="Minimum 8 characters" required>
+                        </div>
+
+                        <button type="submit" class="btn full-btn">Register Vehicle</button>
+                    </form>
+
+                    <p class="form-switch">Already registered? <a href="login.html">Login here</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TorqueLine 4x4 &amp; Thar Studio</h4>
+                    <p>Custom off-road engineering, suspension tuning, and exterior styling studio dedicated to Mahindra Thar editions and 4x4 SUVs.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Studio</a></li>
+                        <li><a href="divisions.html">Thar Editions &amp; 4x4</a></li>
+                        <li><a href="gallery.html">Build Gallery</a></li>
+                        <li><a href="login.html">Member Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Workshop Address</h4>
+                    <p>Plot 14, Gondal Road Highway, Near Toll Plaza, Rajkot, Gujarat 360004</p>
+                    <p>Hours: Mon – Sat, 10:00 AM – 8:00 PM</p>
+                    <p>Phone: +91 77918 07791</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 TorqueLine 4x4 &amp; Thar Studio, Rajkot. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

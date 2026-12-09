@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Garage | Custom Bike Mod & Tuning Studio</title>
+    <style>
+        /* =========================================================
+           1. CSS VARIABLES (LIGHT & DARK THEME COLORS)
+           ========================================================= */
+        :root {
+            --bg-main: #f4f4f6;
+            --bg-card: #ffffff;
+            --bg-nav: #18181b;
+            --text-main: #1f2937;
+            --text-muted: #52525b;
+            --text-nav: #f4f4f5;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --border: #d4d4d8;
+            --input-bg: #ffffff;
+            --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Dark Theme Variables (Applied when body has .dark-theme) */
+        body.dark-theme {
+            --bg-main: #121215;
+            --bg-card: #1e1e24;
+            --bg-nav: #09090b;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --text-nav: #f4f4f5;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --border: #3f3f46;
+            --input-bg: #27272a;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        /* =========================================================
+           2. BASIC RESET & PAGE LAYOUT
+           ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 45px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading {
+            margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+            font-size: 1.75rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 12px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Standard Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: transparent;
+        }
+
+        /* =========================================================
+           3. NAVIGATION BAR (FEATURE 3: INTERACTIVE MENU)
+           ========================================================= */
+        header {
+            background-color: var(--bg-nav);
+            color: var(--text-nav);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 64px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-nav);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 6px 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn {
+            background-color: #27272a;
+            color: #ffffff;
+            border: 1px solid #52525b;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid #52525b;
+            color: #ffffff;
+            font-size: 1.25rem;
+            padding: 5px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           4. HERO IMAGE SLIDER (FEATURE 4A: SLIDER)
+           ========================================================= */
+        .hero-section {
+            padding-top: 25px;
+        }
+
+        .slider-box {
+            position: relative;
+            width: 100%;
+            height: 410px;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #09090b;
+            box-shadow: var(--shadow);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide.active-slide {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.62;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 45px;
+            left: 40px;
+            right: 40px;
+            max-width: 620px;
+            color: #ffffff;
+        }
+
+        .slide-tag {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .slide-caption h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .slide-caption p {
+            font-size: 0.98rem;
+            color: #e4e4e7;
+            margin-bottom: 14px;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.65);
+            color: #ffffff;
+            border: 1px solid #71717a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .slider-arrow:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .prev-btn {
+            left: 14px;
+        }
+
+        .next-btn {
+            right: 14px;
+        }
+
+        .slider-controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .dots-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background-color: var(--border);
+            cursor: pointer;
+            border: none;
+        }
+
+        .dot.active-dot {
+            background-color: var(--accent);
+        }
+
+        /* =========================================================
+           5. SEARCH BAR & GALLERY GRID (FEATURES 4B & 5)
+           ========================================================= */
+        .search-toolbar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.95rem;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .pill-btn {
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pill-btn.active-pill,
+        .pill-btn:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .result-status {
+            margin-left: auto;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .builds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .build-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 195px;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #27272a;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.25s;
+        }
+
+        .card-img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        .zoom-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .card-body h3 {
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+        }
+
+        .bike-model {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .price-tag {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            background-color: var(--bg-card);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 36px 20px;
+        }
+
+        /* =========================================================
+           6. GALLERY LIGHTBOX MODAL (FEATURE 4B)
+           ========================================================= */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox-overlay.show-modal {
+            display: flex;
+        }
+
+        .lightbox-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            max-width: 780px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lightbox-box img {
+            width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            display: block;
+            background-color: #000000;
+        }
+
+        .lightbox-details {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .lightbox-details h3 {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .lightbox-details p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* =========================================================
+           7. FORMS SECTION (FEATURE 1: FORM VALIDATION)
+           ========================================================= */
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .form-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .form-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 8px 0 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group input.input-error,
+        .form-group textarea.input-error {
+            border-color: #dc2626;
+        }
+
+        .error-text {
+            color: #dc2626;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .success-box {
+            display: none;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        /* =========================================================
+           8. FOOTER
+           ========================================================= */
+        footer {
+            background-color: var(--bg-nav);
+            color: #d4d4d8;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* =========================================================
+           9. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+           ========================================================= */
+        @media (max-width: 920px) {
+            .builds-grid,
+            .forms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 14px 0 18px;
+                border-top: 1px solid #27272a;
+            }
+
+            .nav-links.nav-open {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 8px 4px;
+            }
+
+            .slider-box {
+                height: 320px;
+            }
+
+            .slide-caption {
+                left: 20px;
+                right: 20px;
+                bottom: 25px;
+            }
+
+            .slide-caption h1 {
+                font-size: 1.4rem;
+            }
+
+            .builds-grid,
+            .forms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-status {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         HEADER & INTERACTIVE NAVIGATION MENU
+         ========================================================= -->
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="logo">APEX <span>GARAGE</span></a>
+
+            <div class="nav-actions">
+                <!-- Feature 2: Light / Dark Theme Toggle Button -->
+                <button type="button" id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+
+                <!-- Feature 3: Mobile Hamburger Toggle Button -->
+                <button type="button" id="menuToggleBtn" class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">&#9776;</button>
+            </div>
+
+            <ul id="navMenu" class="nav-links">
+                <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+                <li><a href="#gallery-section" onclick="closeMobileMenu()">Builds &amp; Gallery</a></li>
+                <li><a href="#gallery-section" onclick="closeMobileMenu()">Search Mods</a></li>
+                <li><a href="#portal-section" onclick="closeMobileMenu()">Member Portal</a></li>
+                <li><a href="#contact-card" onclick="closeMobileMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =========================================================
+             SECTION 1: HERO IMAGE SLIDER (FEATURE 4A)
+             ========================================================= -->
+        <section id="home" class="hero-section">
+            <div class="slider-box" id="heroSlider">
+                <!-- Slide 1 -->
+                <div class="slide active-slide">
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1300&q=80"
+                         onerror="this.src='https://placehold.co/1300x500/18181b/f59e0b?text=Custom+Cafe+Racer+Builds'"
+                         alt="Custom Cafe Racer Motorcycle">
+                    <div class="slide-caption">
+                        <span class="slide-tag">Custom Studio • Rajkot</span>
+                        <h1>Hand-Built Cafe Racers &amp; Street Trackers</h1>
+                        <p>Frame fabrication, custom tank paintwork, and stage-2 engine tuning built for riders who stand out.</p>
+                        <a href="#gallery-section" class="btn">Explore Custom Builds</a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1300&q=80"
+                         onerror="this.src='https://placehold.co/1300x500/27272a/f59e0b?text=Performance+Exhaust+Tuning'"
+                         alt="Sport Bike Exhaust Setup">
+                    <div class="slide-caption">
+                        <span class="slide-tag">Performance Upgrades</span>
+                        <h1>Full-System Titanium &amp; Stainless Exhausts</h1>
+                        <p>Free-flow headers, ECU remapping, and high-flow air intakes for sharper throttle response.</p>
+                        <a href="#gallery-section" class="btn">Browse Exhaust Mods</a>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1300&q=80"
+                         onerror="this.src='https://placehold.co/1300x500/09090b/f59e0b?text=Apex+Garage+Workshop'"
+                         alt="Motorcycle Workshop Bay">
+                    <div class="slide-caption">
+                        <span class="slide-tag">Workshop &amp; Gear</span>
+                        <h1>Track-Certified Helmets &amp; Riding Protection</h1>
+                        <p>ECE-22.06 full-face helmets, braided brake lines, and adjustable rearsets installed in-house.</p>
+                        <a href="#portal-section" class="btn">Book Workshop Slot</a>
+                    </div>
+                </div>
+
+                <!-- Previous & Next Controls -->
+                <button type="button" class="slider-arrow prev-btn" onclick="changeSlide(-1)" aria-label="Previous Slide">&#10094;</button>
+                <button type="button" class="slider-arrow next-btn" onclick="changeSlide(1)" aria-label="Next Slide">&#10095;</button>
+            </div>
+
+            <!-- Slide Counter & Dots -->
+            <div class="slider-controls-bar">
+                <span id="slideCounter">Slide 1 of 3 (Hover slider to pause)</span>
+                <div class="dots-group">
+                    <button type="button" class="dot active-dot" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+                    <button type="button" class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+                    <button type="button" class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: SEARCH MODS & GALLERY PREVIEW (FEATURES 5 & 4B)
+             ========================================================= -->
+        <section id="gallery-section">
+            <div class="section-heading">
+                <h2>Custom Builds &amp; Parts Gallery</h2>
+                <p>Search by part name, bike model, or category. Click any photo to inspect full specifications in large view.</p>
+            </div>
+
+            <!-- Search & Category Filter Box -->
+            <div class="search-toolbar">
+                <div class="search-row">
+                    <input type="text" id="searchInput" class="search-input" onkeyup="searchItems()"
+                           placeholder="Search mods (e.g. Akrapovic, Royal Enfield, Helmet, KTM, Remap)...">
+                    <button type="button" class="btn btn-outline" onclick="resetSearch()">Reset</button>
+                </div>
+
+                <div class="filter-pills">
+                    <button type="button" class="pill-btn active-pill" onclick="filterCategory('All', this)">All</button>
+                    <button type="button" class="pill-btn" onclick="filterCategory('Exhausts', this)">Exhausts</button>
+                    <button type="button" class="pill-btn" onclick="filterCategory('Helmets & Gear', this)">Helmets &amp; Gear</button>
+                    <button type="button" class="pill-btn" onclick="filterCategory('Performance', this)">Performance</button>
+                    <span id="resultCount" class="result-status">Showing 6 of 6 mods</span>
+                </div>
+            </div>
+
+            <!-- 6 Custom Build & Mod Cards -->
+            <div class="builds-grid" id="buildsGrid">
+
+                <!-- Card 1 -->
+                <article class="build-card" data-category="Exhausts"
+                         data-keywords="akrapovic slip-on titanium exhaust ktm duke 390 rc sound">
+                    <div class="card-img-wrap"
+                         onclick="openPreview('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85', 'Titanium Slip-On Exhaust System', 'Compatible with KTM Duke 390 / RC 390 • Weight reduction: 2.4 kg • Removable DB killer included.')">
+                        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x450/27272a/ffffff?text=Titanium+Exhaust'"
+                             alt="Titanium Slip-On Exhaust System">
+                        <span class="zoom-badge">Click to Enlarge</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="category-label">Exhausts</div>
+                            <h3>Titanium Slip-On Exhaust</h3>
+                            <div class="bike-model">Fitment: KTM Duke 390 / RC 390</div>
+                            <p>Deep bass exhaust note with mandrel-bent stainless link pipe and carbon end-cap.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">&#8377;18,500</span>
+                            <button type="button" class="btn"
+                                    onclick="openPreview('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85', 'Titanium Slip-On Exhaust System', 'Compatible with KTM Duke 390 / RC 390 • Weight reduction: 2.4 kg • Removable DB killer included.')">
+                                View Specs
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="build-card" data-category="Performance"
+                         data-keywords="stage 2 ecu remap air filter royal enfield continental gt 650 interceptor">
+                    <div class="card-img-wrap"
+                         onclick="openPreview('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85', 'Stage-2 ECU Remap & High-Flow Intake', 'Built for Royal Enfield Continental GT 650 & Interceptor • +5.2 HP gain • Smooth low-end torque.')">
+                        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x450/18181b/ffffff?text=Stage-2+ECU+Remap'"
+                             alt="Stage-2 ECU Remap & Intake">
+                        <span class="zoom-badge">Click to Enlarge</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="category-label">Performance</div>
+                            <h3>Stage-2 ECU Remap &amp; Intake</h3>
+                            <div class="bike-model">Fitment: Royal Enfield GT 650 / Interceptor</div>
+                            <p>Custom fuel-air ratio tuning paired with washable cotton air filter for crisp acceleration.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">&#8377;14,200</span>
+                            <button type="button" class="btn"
+                                    onclick="openPreview('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85', 'Stage-2 ECU Remap & High-Flow Intake', 'Built for Royal Enfield Continental GT 650 & Interceptor • +5.2 HP gain • Smooth low-end torque.')">
+                                View Specs
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="build-card" data-category="Helmets & Gear"
+                         data-keywords="carbon streetfighter helmet visor ece 22.06 dot riding gear">
+                    <div class="card-img-wrap"
+                         onclick="openPreview('https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1200&q=85', 'Apex Carbon Streetfighter Helmet', 'ECE 22.06 & ISI Certified • Double D-Ring Strap • Anti-fog Pinlock visor & smoked shield included.')">
+                        <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x450/3f3f46/ffffff?text=Carbon+Helmet'"
+                             alt="Carbon Streetfighter Helmet">
+                        <span class="zoom-badge">Click to Enlarge</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="category-label">Helmets &amp; Gear</div>
+                            <h3>Carbon Streetfighter Helmet</h3>
+                            <div class="bike-model">Safety: ECE 22.06 &amp; DOT Certified</div>
+                            <p>Lightweight fiberglass-carbon shell with dual-channel air vents and anti-scratch visor.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">&#8377;9,800</span>
+                            <button type="button" class="btn"
+                                    onclick="openPreview('https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1200&q=85', 'Apex Carbon Streetfighter Helmet', 'ECE 22.06 & ISI Certified • Double D-Ring Strap • Anti-fog Pinlock visor & smoked shield included.')">
+                                View Specs
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="build-card" data-category="Exhausts"
+                         data-keywords="twin barrel megaphone exhaust royal enfield classic 350 matte black">
+                    <div class="card-img-wrap"
+                         onclick="openPreview('https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=1200&q=85', 'Matte Black Megaphone Exhaust', 'Fitment: Royal Enfield Classic 350 / Hunter 350 • Ceramic high-heat matte coating • Bolt-on fit.')">
+                        <img src="https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x450/18181b/ffffff?text=Megaphone+Exhaust'"
+                             alt="Matte Black Megaphone Exhaust">
+                        <span class="zoom-badge">Click to Enlarge</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="category-label">Exhausts</div>
+                            <h3>Matte Black Megaphone Pipe</h3>
+                            <div class="bike-model">Fitment: Classic 350 / Hunter 350</div>
+                            <p>High-temperature ceramic black finish with classic thump and clean header weld.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">&#8377;6,400</span>
+                            <button type="button" class="btn"
+                                    onclick="openPreview('https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=1200&q=85', 'Matte Black Megaphone Exhaust', 'Fitment: Royal Enfield Classic 350 / Hunter 350 • Ceramic high-heat matte coating • Bolt-on fit.')">
+                                View Specs
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article class="build-card" data-category="Performance"
+                         data-keywords="brembo sintered brake pads steel braided lines yamaha r15 mt15">
+                    <div class="card-img-wrap"
+                         onclick="openPreview('https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1200&q=85', 'Steel-Braided Brake Lines & Sintered Pads', 'Fitment: Yamaha R15 V4 / MT-15 • Zero brake fade under heavy cornering • Includes DOT 5.1 fluid flush.')">
+                        <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x450/27272a/ffffff?text=Brake+Upgrade+Kit'"
+                             alt="Steel-Braided Brake Upgrade Kit">
+                        <span class="zoom-badge">Click to Enlarge</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="category-label">Performance</div>
+                            <h3>Braided Brake Line &amp; Pad Kit</h3>
+                            <div class="bike-model">Fitment: Yamaha R15 V4 / MT-15</div>
+                            <p>Eliminates spongy lever feel with stainless braided hoses and sintered front pads.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">&#8377;5,900</span>
+                            <button type="button" class="btn"
+                                    onclick="openPreview('https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1200&q=85', 'Steel-Braided Brake Lines & Sintered Pads', 'Fitment: Yamaha R15 V4 / MT-15 • Zero brake fade under heavy cornering • Includes DOT 5.1 fluid flush.')">
+                                View Specs
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article class="build-card" data-category="Helmets & Gear"
+                         data-keywords="armored leather riding gloves knuckle protection touring">
+                    <div class="card-img-wrap"
+                         onclick="openPreview('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85', 'Armored Full-Gauntlet Riding Gloves', 'Full-grain goat leather • TPU carbon knuckle armor • Touchscreen index finger & palm slider.')">
+                        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x450/3f3f46/ffffff?text=Riding+Gloves'"
+                             alt="Armored Full-Gauntlet Riding Gloves">
+                        <span class="zoom-badge">Click to Enlarge</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="category-label">Helmets &amp; Gear</div>
+                            <h3>Armored Gauntlet Riding Gloves</h3>
+                            <div class="bike-model">Protection: TPU Knuckle &amp; Palm Sliders</div>
+                            <p>Perforated full-grain leather gloves built for highway touring and weekend canyon rides.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price-tag">&#8377;3,600</span>
+                            <button type="button" class="btn"
+                                    onclick="openPreview('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85', 'Armored Full-Gauntlet Riding Gloves', 'Full-grain goat leather • TPU carbon knuckle armor • Touchscreen index finger & palm slider.')">
+                                View Specs
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Empty Search Message -->
+            <div id="emptyMessage" class="empty-state">
+                <h3>No matching mods found</h3>
+                <p style="margin: 8px 0 14px; color: var(--text-muted);">Try searching another bike model or click Reset to view all studio builds.</p>
+                <button type="button" class="btn" onclick="resetSearch()">Show All Mods</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: MEMBER PORTAL & CONTACT FORMS (FEATURE 1)
+             ========================================================= -->
+        <section id="portal-section">
+            <div class="section-heading">
+                <h2>Rider Portal &amp; Workshop Booking</h2>
+                <p>Register for a Rider Club ID, sign in to check build status, or send us your bike modification inquiry.</p>
+            </div>
+
+            <div class="forms-grid">
+
+                <!-- 1. REGISTRATION FORM -->
+                <div class="form-card">
+                    <h3>Rider Registration</h3>
+                    <p class="form-subtitle">Create an Apex Garage member account.</p>
+
+                    <div id="regSuccess" class="success-box"></div>
+
+                    <form id="registerForm" onsubmit="return validateRegister(event)" novalidate>
+                        <div class="form-group">
+                            <label for="regName">Full Name *</label>
+                            <input type="text" id="regName" placeholder="e.g. Rohan Jadeja">
+                            <div id="regNameErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmail">Email Address *</label>
+                            <input type="email" id="regEmail" placeholder="rohan@example.com">
+                            <div id="regEmailErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regMobile">Mobile Number (10-digit) *</label>
+                            <input type="tel" id="regMobile" maxlength="10" placeholder="9876543210">
+                            <div id="regMobileErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPass">Password *</label>
+                            <input type="password" id="regPass" placeholder="Min 8 chars, 1 Upper, 1 Lower, 1 Number">
+                            <div id="regPassErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regConfirm">Confirm Password *</label>
+                            <input type="password" id="regConfirm" placeholder="Re-enter password">
+                            <div id="regConfirmErr" class="error-text"></div>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Create Rider Account</button>
+                    </form>
+                </div>
+
+                <!-- 2. LOGIN FORM -->
+                <div class="form-card">
+                    <h3>Member Login</h3>
+                    <p class="form-subtitle">Track your ongoing bike build &amp; dyno sheet.</p>
+
+                    <div id="loginSuccess" class="success-box"></div>
+
+                    <form id="loginForm" onsubmit="return validateLogin(event)" novalidate>
+                        <div class="form-group">
+                            <label for="loginEmail">Registered Email *</label>
+                            <input type="email" id="loginEmail" placeholder="rider@apexgarage.in">
+                            <div id="loginEmailErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPass">Password *</label>
+                            <input type="password" id="loginPass" placeholder="Enter your password">
+                            <div id="loginPassErr" class="error-text"></div>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Login to Garage</button>
+                    </form>
+                </div>
+
+                <!-- 3. CONTACT / BOOKING FORM -->
+                <div class="form-card" id="contact-card">
+                    <h3>Book a Mod / Contact Us</h3>
+                    <p class="form-subtitle">Tell us your bike model and desired upgrades.</p>
+
+                    <div id="contactSuccess" class="success-box"></div>
+
+                    <form id="contactForm" onsubmit="return validateContact(event)" novalidate>
+                        <div class="form-group">
+                            <label for="contactName">Your Name *</label>
+                            <input type="text" id="contactName" placeholder="e.g. Meet Chauhan">
+                            <div id="contactNameErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address *</label>
+                            <input type="email" id="contactEmail" placeholder="meet@example.com">
+                            <div id="contactEmailErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMobile">Mobile Number (10-digit) *</label>
+                            <input type="tel" id="contactMobile" maxlength="10" placeholder="9825012345">
+                            <div id="contactMobileErr" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMsg">Bike Model &amp; Mod Details *</label>
+                            <textarea id="contactMsg" rows="3" placeholder="e.g. Classic 350 — need handlebar & exhaust setup"></textarea>
+                            <div id="contactMsgErr" class="error-text"></div>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         GALLERY LIGHTBOX MODAL (FEATURE 4B)
+         ========================================================= -->
+    <div id="previewModal" class="lightbox-overlay" onclick="handleBackdropClick(event)">
+        <div class="lightbox-box">
+            <img id="previewImg" src="" alt="Full Size Bike Build Preview">
+            <div class="lightbox-details">
+                <div>
+                    <h3 id="previewTitle">Build Title</h3>
+                    <p id="previewSpecs">Build technical specifications.</p>
+                </div>
+                <button type="button" class="btn" onclick="closePreview()">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer>
+        <div class="container">
+            <p><strong>APEX GARAGE</strong> — Custom Motorcycle &amp; Tuning Studio, Kalawad Road, Rajkot, Gujarat</p>
+            <p>Open Mon–Sat: 10:00 AM – 8:00 PM | Phone: +91 77918 07791</p>
+            <p style="margin-top: 8px; font-size: 0.82rem; color: #a1a1aa;"></p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODULAR VANILLA JAVASCRIPT (ALL 5 COMPULSORY FEATURES)
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           FEATURE 1: INTERACTIVE RESPONSIVE NAVIGATION MENU
+           --------------------------------------------------------- */
+        function toggleMenu() {
+            const navMenu = document.getElementById("navMenu");
+            navMenu.classList.toggle("nav-open");
+        }
+
+        function closeMobileMenu() {
+            const navMenu = document.getElementById("navMenu");
+            navMenu.classList.remove("nav-open");
+        }
+
+        /* ---------------------------------------------------------
+           FEATURE 2: LIGHT MODE / DARK MODE SWITCHER
+           --------------------------------------------------------- */
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById("themeToggleBtn");
+
+            body.classList.toggle("dark-theme");
+
+            // Update button label and save preference in localStorage
+            if (body.classList.contains("dark-theme")) {
+                themeBtn.textContent = "Light Mode";
+                localStorage.setItem("apexTheme", "dark");
+            } else {
+                themeBtn.textContent = "Dark Mode";
+                localStorage.setItem("apexTheme", "light");
+            }
+        }
+
+        // Apply saved theme immediately when page loads
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem("apexTheme");
+            const themeBtn = document.getElementById("themeToggleBtn");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-theme");
+                themeBtn.textContent = "Light Mode";
+            }
+        }
+
+        /* ---------------------------------------------------------
+           FEATURE 3A: HERO IMAGE SLIDER (WITH AUTO-PLAY & HOVER PAUSE)
+           --------------------------------------------------------- */
+        let currentSlide = 0;
+        let sliderTimer = null;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll(".slide");
+            const dots = document.querySelectorAll(".dot");
+            const counter = document.getElementById("slideCounter");
+
+            if (index >= slides.length) {
+                currentSlide = 0;
+            } else if (index < 0) {
+                currentSlide = slides.length - 1;
+            } else {
+                currentSlide = index;
+            }
+
+            // Hide all slides and deactivate all dots
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active-slide");
+                dots[i].classList.remove("active-dot");
+            }
+
+            // Show active slide and highlight active dot
+            slides[currentSlide].classList.add("active-slide");
+            dots[currentSlide].classList.add("active-dot");
+            counter.textContent = "Slide " + (currentSlide + 1) + " of " + slides.length + " (Hover slider to pause)";
+        }
+
+        function changeSlide(step) {
+            showSlide(currentSlide + step);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        function startSlider() {
+            sliderTimer = setInterval(function () {
+                changeSlide(1);
+            }, 4000);
+        }
+
+        function pauseSlider() {
+            clearInterval(sliderTimer);
+        }
+
+        /* ---------------------------------------------------------
+           FEATURE 3B: GALLERY LIGHTBOX PREVIEW MODAL
+           --------------------------------------------------------- */
+        function openPreview(imageSrc, title, specs) {
+            const modal = document.getElementById("previewModal");
+            document.getElementById("previewImg").src = imageSrc;
+            document.getElementById("previewTitle").textContent = title;
+            document.getElementById("previewSpecs").textContent = specs;
+            modal.classList.add("show-modal");
+        }
+
+        function closePreview() {
+            const modal = document.getElementById("previewModal");
+            modal.classList.remove("show-modal");
+        }
+
+        // Close modal if user clicks outside the image box
+        function handleBackdropClick(event) {
+            if (event.target.id === "previewModal") {
+                closePreview();
+            }
+        }
+
+        // Close modal when user presses the Escape key
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closePreview();
+            }
+        });
+
+        /* ---------------------------------------------------------
+           FEATURE 4: REAL-TIME SEARCH & CATEGORY FILTERING
+           --------------------------------------------------------- */
+        let selectedCategory = "All";
+
+        function filterCategory(category, clickedButton) {
+            selectedCategory = category;
+
+            // Highlight the selected category pill
+            const pills = document.querySelectorAll(".pill-btn");
+            for (let i = 0; i < pills.length; i++) {
+                pills[i].classList.remove("active-pill");
+            }
+            clickedButton.classList.add("active-pill");
+
+            searchItems();
+        }
+
+        function searchItems() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const cards = document.querySelectorAll(".build-card");
+            const resultCount = document.getElementById("resultCount");
+            const emptyMessage = document.getElementById("emptyMessage");
+
+            let visibleCards = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                const cardCategory = card.getAttribute("data-category");
+                const cardKeywords = card.getAttribute("data-keywords").toLowerCase();
+                const cardText = card.textContent.toLowerCase();
+
+                const matchesSearch = cardText.includes(query) || cardKeywords.includes(query);
+                const matchesCategory = (selectedCategory === "All") || (cardCategory === selectedCategory);
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "flex";
+                    visibleCards++;
+                } else {
+                    card.style.display = "none";
+                }
+            }
+
+            resultCount.textContent = "Showing " + visibleCards + " of " + cards.length + " mods";
+
+            if (visibleCards === 0) {
+                emptyMessage.style.display = "block";
+            } else {
+                emptyMessage.style.display = "none";
+            }
+        }
+
+        function resetSearch() {
+            document.getElementById("searchInput").value = "";
+            const firstPill = document.querySelector(".pill-btn");
+            filterCategory("All", firstPill);
+        }
+
+        /* ---------------------------------------------------------
+           FEATURE 5: CLIENT-SIDE FORM VALIDATION
+           --------------------------------------------------------- */
+        // Helper functions to show or clear inline field errors
+        function setError(inputId, errorId, message) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+            inputEl.classList.add("input-error");
+            errorEl.textContent = message;
+            errorEl.style.display = "block";
+        }
+
+        function clearError(inputId, errorId) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+            inputEl.classList.remove("input-error");
+            errorEl.textContent = "";
+            errorEl.style.display = "none";
+        }
+
+        // Validation Regex Patterns
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const mobilePattern = /^[6-9]\d{9}$/;
+        const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+        // 1. Validate Registration Form
+        function validateRegister(event) {
+            event.preventDefault();
+            let valid = true;
+
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const mobile = document.getElementById("regMobile").value.trim();
+            const pass = document.getElementById("regPass").value;
+            const confirmPass = document.getElementById("regConfirm").value;
+            const successBox = document.getElementById("regSuccess");
+
+            successBox.style.display = "none";
+
+            if (name.length < 3) {
+                setError("regName", "regNameErr", "Full Name must be at least 3 characters.");
+                valid = false;
+            } else {
+                clearError("regName", "regNameErr");
+            }
+
+            if (!emailPattern.test(email)) {
+                setError("regEmail", "regEmailErr", "Enter a valid email address.");
+                valid = false;
+            } else {
+                clearError("regEmail", "regEmailErr");
+            }
+
+            if (!mobilePattern.test(mobile)) {
+                setError("regMobile", "regMobileErr", "Enter a valid 10-digit Indian mobile number (starts with 6-9).");
+                valid = false;
+            } else {
+                clearError("regMobile", "regMobileErr");
+            }
+
+            if (!passwordPattern.test(pass)) {
+                setError("regPass", "regPassErr", "Password needs 8+ chars, 1 uppercase, 1 lowercase, and 1 number.");
+                valid = false;
+            } else {
+                clearError("regPass", "regPassErr");
+            }
+
+            if (confirmPass === "" || confirmPass !== pass) {
+                setError("regConfirm", "regConfirmErr", "Confirm password does not match.");
+                valid = false;
+            } else {
+                clearError("regConfirm", "regConfirmErr");
+            }
+
+            if (valid) {
+                successBox.textContent = "Registration successful! Welcome to Apex Garage, " + name + ".";
+                successBox.style.display = "block";
+                document.getElementById("registerForm").reset();
+            }
+
+            return false;
+        }
+
+        // 2. Validate Login Form
+        function validateLogin(event) {
+            event.preventDefault();
+            let valid = true;
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const pass = document.getElementById("loginPass").value;
+            const successBox = document.getElementById("loginSuccess");
+
+            successBox.style.display = "none";
+
+            if (!emailPattern.test(email)) {
+                setError("loginEmail", "loginEmailErr", "Please enter a valid registered email.");
+                valid = false;
+            } else {
+                clearError("loginEmail", "loginEmailErr");
+            }
+
+            if (pass.length < 6) {
+                setError("loginPass", "loginPassErr", "Password is required (minimum 6 characters).");
+                valid = false;
+            } else {
+                clearError("loginPass", "loginPassErr");
+            }
+
+            if (valid) {
+                successBox.textContent = "Login verified for " + email + ". Redirecting to Rider Dashboard...";
+                successBox.style.display = "block";
+                document.getElementById("loginForm").reset();
+            }
+
+            return false;
+        }
+
+        // 3. Validate Contact / Booking Form
+        function validateContact(event) {
+            event.preventDefault();
+            let valid = true;
+
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const mobile = document.getElementById("contactMobile").value.trim();
+            const msg = document.getElementById("contactMsg").value.trim();
+            const successBox = document.getElementById("contactSuccess");
+
+            successBox.style.display = "none";
+
+            if (name.length < 2) {
+                setError("contactName", "contactNameErr", "Please enter your name.");
+                valid = false;
+            } else {
+                clearError("contactName", "contactNameErr");
+            }
+
+            if (!emailPattern.test(email)) {
+                setError("contactEmail", "contactEmailErr", "Enter a valid email address.");
+                valid = false;
+            } else {
+                clearError("contactEmail", "contactEmailErr");
+            }
+
+            if (!mobilePattern.test(mobile)) {
+                setError("contactMobile", "contactMobileErr", "Enter a valid 10-digit mobile number (6-9).");
+                valid = false;
+            } else {
+                clearError("contactMobile", "contactMobileErr");
+            }
+
+            if (msg.length < 10) {
+                setError("contactMsg", "contactMsgErr", "Please enter at least 10 characters about your bike.");
+                valid = false;
+            } else {
+                clearError("contactMsg", "contactMsgErr");
+            }
+
+            if (valid) {
+                successBox.textContent = "Thank you, " + name + "! Our mechanic team will call you shortly.";
+                successBox.style.display = "block";
+                document.getElementById("contactForm").reset();
+            }
+
+            return false;
+        }
+
+        /* ---------------------------------------------------------
+           INITIALIZE FUNCTIONS ON PAGE LOAD
+           --------------------------------------------------------- */
+        window.onload = function () {
+            loadSavedTheme();
+            showSlide(0);
+            startSlider();
+
+            // Pause auto-slide when mouse hovers over the slider
+            const heroSlider = document.getElementById("heroSlider");
+            heroSlider.addEventListener("mouseenter", pauseSlider);
+            heroSlider.addEventListener("mouseleave", startSlider);
+        };
+    </script>
+</body>
+</html>
